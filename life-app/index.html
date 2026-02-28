@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Intentional</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+
+  <!-- ─── Header ─────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-left">
+      <span id="headerTitle" class="header-title">Intentional</span>
+    </div>
+    <div class="header-right">
+      <span id="headerDate" class="header-date"></span>
+    </div>
+  </header>
+
+  <!-- ─── Views ──────────────────────────────────────────────────────── -->
+  <main class="app-main">
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view active">
+      <div class="greeting-banner">
+        <h2 id="greeting" class="greeting-text"></h2>
+        <p class="greeting-sub">How are you showing up today?</p>
+      </div>
+
+      <div class="card daily-ring-card">
+        <div class="ring-container">
+          <svg class="progress-ring" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle class="ring-bg" cx="60" cy="60" r="50" />
+            <circle id="ringProgress" class="ring-fill" cx="60" cy="60" r="50"
+              stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+          </svg>
+          <div class="ring-label">
+            <span id="ringPercent" class="ring-number">0%</span>
+            <span class="ring-sublabel">Today</span>
+          </div>
+        </div>
+        <div class="ring-stats">
+          <div class="stat-item">
+            <span id="statDone" class="stat-num">0</span>
+            <span class="stat-label">Done</span>
+          </div>
+          <div class="stat-item">
+            <span id="statTotal" class="stat-num">6</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-item">
+            <span id="statStreak" class="stat-num">0</span>
+            <span class="stat-label">Day streak</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="section-header">Quick Actions</div>
+      <div class="quick-actions">
+        <button class="quick-btn checkin-btn" onclick="App.quickCheckin()">
+          <span class="quick-icon">💬</span>
+          <span class="quick-label">Check in with wife</span>
+        </button>
+        <button class="quick-btn no-btn" onclick="App.quickSaidNo()">
+          <span class="quick-icon">🛑</span>
+          <span class="quick-label">Logged a "No"</span>
+        </button>
+        <button class="quick-btn ground-btn" onclick="App.quickStoodGround()">
+          <span class="quick-icon">💪</span>
+          <span class="quick-label">Stood my ground</span>
+        </button>
+      </div>
+
+      <!-- Today's Habits Summary -->
+      <div class="section-header">Today's Habits</div>
+      <div id="dashboardHabits" class="dashboard-habits"></div>
+
+      <!-- Recent Journal -->
+      <div class="section-header">Recent Wins
+        <button class="see-all-btn" onclick="App.navigate('journal')">See all</button>
+      </div>
+      <div id="recentJournal" class="recent-journal"></div>
+    </section>
+
+    <!-- HABITS VIEW -->
+    <section id="view-habits" class="view">
+      <div class="view-intro">
+        <h3>Daily Habits</h3>
+        <p>Check off each habit as you complete it today.</p>
+      </div>
+      <div id="habitsList" class="habits-list"></div>
+      <div class="section-header" style="margin-top:24px;">This Week</div>
+      <div id="weekGrid" class="week-grid"></div>
+    </section>
+
+    <!-- CHECK-INS VIEW -->
+    <section id="view-checkins" class="view">
+      <div class="view-intro">
+        <h3>Wife Check-ins</h3>
+        <p>A quick log every time you reach out — building the habit of conscious connection.</p>
+      </div>
+      <div class="checkin-today-bar">
+        <div>
+          <span class="cit-num" id="todayCheckinCount">0</span>
+          <span class="cit-label"> check-ins today</span>
+        </div>
+        <button class="btn-primary" onclick="App.openCheckinModal()">+ Log Check-in</button>
+      </div>
+      <div id="checkinsList" class="checkins-list"></div>
+    </section>
+
+    <!-- JOURNAL VIEW -->
+    <section id="view-journal" class="view">
+      <div class="view-intro">
+        <h3>Boundaries Journal</h3>
+        <p>Log moments when you said no or stood your ground. Every entry is progress.</p>
+      </div>
+      <div class="journal-tabs">
+        <button class="j-tab active" data-tab="no" onclick="App.switchJournalTab('no', this)">Said No</button>
+        <button class="j-tab" data-tab="ground" onclick="App.switchJournalTab('ground', this)">Stood Ground</button>
+      </div>
+      <button class="btn-primary full-width" onclick="App.openJournalModal()" style="margin-bottom:16px;">+ Add Entry</button>
+      <div id="journalList" class="journal-list"></div>
+    </section>
+
+    <!-- PROGRESS VIEW -->
+    <section id="view-progress" class="view">
+      <div class="view-intro">
+        <h3>Your Progress</h3>
+        <p>Consistency compounds. Every small win builds the next one.</p>
+      </div>
+      <div id="progressContent" class="progress-content"></div>
+    </section>
+
+  </main>
+
+  <!-- ─── Bottom Navigation ───────────────────────────────────────────── -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="dashboard" onclick="App.navigate('dashboard', this)">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-btn" data-view="habits" onclick="App.navigate('habits', this)">
+      <span class="nav-icon">✅</span>
+      <span class="nav-label">Habits</span>
+    </button>
+    <button class="nav-btn" data-view="checkins" onclick="App.navigate('checkins', this)">
+      <span class="nav-icon">💬</span>
+      <span class="nav-label">Check-ins</span>
+    </button>
+    <button class="nav-btn" data-view="journal" onclick="App.navigate('journal', this)">
+      <span class="nav-icon">📓</span>
+      <span class="nav-label">Journal</span>
+    </button>
+    <button class="nav-btn" data-view="progress" onclick="App.navigate('progress', this)">
+      <span class="nav-icon">📈</span>
+      <span class="nav-label">Progress</span>
+    </button>
+  </nav>
+
+  <!-- ─── Modals ──────────────────────────────────────────────────────── -->
+
+  <!-- Check-in Modal -->
+  <div id="checkinModal" class="modal-overlay hidden" onclick="App.closeModal('checkinModal', event)">
+    <div class="modal-box">
+      <h3 class="modal-title">Log Wife Check-in</h3>
+      <p class="modal-sub">How did the check-in go?</p>
+      <div class="form-group">
+        <label class="form-label">How did you reach out?</label>
+        <select id="checkinMethod" class="form-input">
+          <option value="text">Sent a text</option>
+          <option value="call">Called her</option>
+          <option value="in-person">In person</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes (optional)</label>
+        <textarea id="checkinNotes" class="form-input form-textarea" placeholder="What did you talk about?"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="App.closeModal('checkinModal')">Cancel</button>
+        <button class="btn-primary" onclick="App.saveCheckin()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Journal Modal -->
+  <div id="journalModal" class="modal-overlay hidden" onclick="App.closeModal('journalModal', event)">
+    <div class="modal-box">
+      <h3 class="modal-title" id="journalModalTitle">Add Journal Entry</h3>
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select id="journalType" class="form-input">
+          <option value="no">Said No</option>
+          <option value="ground">Stood My Ground</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">What happened?</label>
+        <textarea id="journalDesc" class="form-input form-textarea" placeholder="Describe the situation briefly..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">How did it feel?</label>
+        <div class="feeling-grid">
+          <button class="feeling-btn" data-feeling="proud" onclick="App.selectFeeling(this)">Proud 💪</button>
+          <button class="feeling-btn" data-feeling="uncomfortable" onclick="App.selectFeeling(this)">Uncomfortable 😬</button>
+          <button class="feeling-btn" data-feeling="relieved" onclick="App.selectFeeling(this)">Relieved 😮‍💨</button>
+          <button class="feeling-btn" data-feeling="anxious" onclick="App.selectFeeling(this)">Anxious 😰</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="App.closeModal('journalModal')">Cancel</button>
+        <button class="btn-primary" onclick="App.saveJournalEntry()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
